@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ian Muthengi Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE   personal, crisp, one lovely object
+   IDEA    a printed business card you can turn over
+   PICTURE the card itself, front navy with portrait, back white with contacts and QR
+   COLOUR  navy #13244A, gold #E8A33D, sky #8EC5FF, white
+   TYPE    Poppins
+   LAYOUT  card centred on a navy field, actions under it; same on phone */
+:root{color-scheme:dark;--navy:#13244A;--deep:#0B1530;--gold:#E8A33D;--sky:#8EC5FF;--ink:#2B2F3A;--mut:#5B6170}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 30% 20%,#1d3366,var(--deep) 70%);color:#fff;font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:22px;padding:32px 16px;min-height:100%}
+.face{text-align:left}
+.wm{position:fixed;inset:-40vh -40vw;transform:rotate(-18deg);display:flex;flex-direction:column;justify-content:center;gap:4rem;opacity:.07;pointer-events:none;z-index:0}
+.wm div{white-space:nowrap;font-weight:800;font-size:clamp(44px,7vw,100px);letter-spacing:.06em;color:transparent;-webkit-text-stroke:1.5px #fff;animation:drift 70s linear infinite}
+.wm div:nth-child(even){animation-direction:reverse;-webkit-text-stroke-color:var(--gold)}
+@keyframes drift{to{transform:translateX(-50%)}}
+.stage{position:relative;z-index:1;width:min(560px,100%);perspective:1400px;animation:enter 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(40px) scale(.94)}}
+.card{position:relative;width:100%;aspect-ratio:1.75;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.9,.3,1);cursor:pointer;container-type:inline-size;border:0;padding:0;background:none;font:inherit;color:inherit;display:block}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 30px 60px -25px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+.face::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.22),transparent 45%);mix-blend-mode:soft-light;pointer-events:none}
+.front{background:var(--navy);display:grid;grid-template-columns:38% 1fr;align-items:center;padding:0 6cqw 0 5cqw;gap:4cqw}
+.front .rings{position:absolute;left:-18cqw;bottom:-30cqw;width:70cqw;height:70cqw;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.05) 0 .8cqw,transparent .8cqw 2.4cqw)}
+.front .tri{position:absolute;right:0;top:0;width:42cqw;height:16cqw;background:conic-gradient(from 150deg at 50% 0,transparent 0 60deg,rgba(142,197,255,.22) 0 120deg,transparent 0) 0 0/8cqw 7cqw;-webkit-mask:linear-gradient(225deg,#000 25%,transparent 80%);mask:linear-gradient(225deg,#000 25%,transparent 80%)}
+.front .cw{position:absolute;right:-2cqw;bottom:-1.5cqw;font-weight:800;font-size:9cqw;letter-spacing:.05em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.1);white-space:nowrap}
+.ring{position:relative;width:100%;aspect-ratio:1;border-radius:50%;padding:1.1cqw;background:conic-gradient(var(--gold),var(--sky),var(--gold));animation:spin 9s linear infinite}
+.ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:.9cqw solid var(--navy);animation:spin 9s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.who{position:relative;text-align:left}
+.who h1{margin:0;font-size:7.4cqw;line-height:1.02;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.who .role{font-size:3.2cqw;color:var(--sky);margin-top:1.4cqw;line-height:1.3}
+.who .bar{width:12cqw;height:.6cqw;background:var(--gold);border-radius:1cqw;margin:3cqw 0 2.4cqw}
+.who .tag{font-size:3cqw;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.back{background:#fff;color:var(--ink);transform:rotateY(180deg);display:grid;grid-template-columns:1fr 30%;gap:4cqw;align-items:center;padding:0 5cqw}
+.back::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.6cqw;background:linear-gradient(var(--gold),var(--sky))}
+.back h2{margin:0 0 2.2cqw;font-size:4.2cqw;color:var(--navy);letter-spacing:.06em;text-transform:uppercase}
+.row{display:flex;align-items:center;gap:2.2cqw;margin-bottom:1.5cqw;font-size:2.9cqw;line-height:1.25;color:var(--ink);text-decoration:none}
+.row svg{width:3.6cqw;height:3.6cqw;flex:none;color:#1F4E9C}
+.row span{overflow-wrap:break-word}
+.qr{background:#fff;border-radius:2cqw;padding:1.5cqw;box-shadow:0 0 0 1px #D5DAE3;text-align:center}
+.qr div,.qr canvas,.qr img{width:100%!important;height:auto!important;display:block}
+.qr small{display:block;font-size:2.4cqw;font-weight:600;color:var(--navy);margin-top:1cqw}
+.hint{position:relative;z-index:1;font-size:14px;color:rgba(255,255,255,.7);margin:0}
+.acts{position:relative;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:24px;background:var(--gold);color:var(--navy);text-decoration:none;font:500 15px Poppins,sans-serif;border:0;cursor:pointer;transition:.25s}
+.btn.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.btn:hover{transform:translateY(-2px);background:#fff;color:var(--navy)}
+.btn:focus-visible,.card:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:20px}
+.note{position:relative;z-index:1;font-size:13px;color:rgba(255,255,255,.6);min-height:20px;margin:0}
+@media(max-width:560px){
+ .stage{width:min(360px,100%)}
+ .card{aspect-ratio:.62}
+ .front{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;justify-items:center;padding:8cqw;gap:7cqw}
+ .ring{width:58cqw;padding:2cqw}.ring img{border-width:1.8cqw}
+ .who{text-align:center}.who h1{font-size:12cqw}.who .role{font-size:5.2cqw;margin-top:2.4cqw}
+ .who .bar{margin:5cqw auto 4cqw;width:20cqw;height:1cqw}.who .tag{font-size:4.6cqw}
+ .front .cw{font-size:16cqw;bottom:-3cqw}.front .tri{width:80cqw;height:30cqw;background-size:14cqw 12cqw}
+ .back{grid-template-columns:1fr;align-content:center;padding:8cqw 8cqw 8cqw 11cqw;gap:6cqw}
+ .back::before{width:3cqw}.back h2{font-size:7cqw;margin-bottom:4cqw}
+ .row{font-size:4.6cqw;gap:3.5cqw;margin-bottom:3cqw}.row svg{width:6cqw;height:6cqw}
+ .qr{width:46cqw;justify-self:center;padding:2.5cqw}.qr small{font-size:4cqw}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wm" id="wm" aria-hidden="true"></div>
+
+<div class="stage" id="stage">
+  <button class="card" id="card" type="button" aria-label="Business card, press to turn over">
+    <div class="face front">
+      <div class="rings"></div><div class="tri"></div><div class="cw" id="cw">IAN MUTHENGI</div>
+      <div class="ring"><img id="photo" alt="Ian Muthengi"></div>
+      <div class="who">
+        <h1 id="name">Ian<br>Muthengi</h1>
+        <div class="role" id="role"></div>
+        <div class="bar"></div>
+        <div class="tag" id="tagline"></div>
+      </div>
+    </div>
+    <div class="face back">
+      <div><h2>Contact</h2><div id="rows"></div></div>
+      <div class="qr"><div id="qr"></div><small id="qrl">Scan for my CV</small></div>
+    </div>
+  </button>
+</div>
+<p class="hint">Tap the card to turn it over</p>
+<div class="acts" id="acts"></div>
+<p class="note" id="note"></p>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+  const { load, esc, safeUrl, icon } = window.CV;
+  const $ = id => document.getElementById(id);
+  const card = $('card'), note = $('note');
+  const say = t => { note.textContent = t; setTimeout(() => note.textContent = '', 3000); };
+
+  card.addEventListener('click', () => card.classList.toggle('flip'));
+  $('stage').addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.style.setProperty('--mx', x * 100 + '%'); card.style.setProperty('--my', y * 100 + '%');
+    if (matchMedia('(hover:hover)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      $('stage').style.transform = `rotateX(${(0.5 - y) * 8}deg) rotateY(${(x - 0.5) * 10}deg)`;
+  });
+  $('stage').addEventListener('pointerleave', () => $('stage').style.transform = '');
+
+  function render({ by, profile }) {
+    const name = profile.name || 'Ian Muthengi';
+    document.title = name + ' Card';
+    const parts = name.split(' ');
+    $('name').innerHTML = esc(parts[0]) + '<br>' + esc(parts.slice(1).join(' '));
+    $('cw').textContent = name.toUpperCase();
+    $('role').textContent = profile.role || '';
+    $('tagline').textContent = profile.tagline || '';
+    $('photo').src = profile.photo || 'photo.jpg';
+    const row = ('  ' + name.toUpperCase() + '  ·').repeat(8);
+    $('wm').innerHTML = Array.from({ length: 9 }, () => `<div>${esc(row + row)}</div>`).join('');
+
+    const cs = by.contact || [];
+    $('rows').innerHTML = cs.map(c => `<div class="row">${icon(c.tags)}<span>${esc(c.subtitle).replace(/\//g, '/<wbr>')}</span></div>`).join('');
+
+    const cvUrl = profile.cvlink || new URL('index.html', location.href).href;
+    if (window.QRCode) {
+      new QRCode($('qr'), { text: cvUrl, width: 220, height: 220, colorDark: '#13244A', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M });
+    } else { $('qr').textContent = 'QR unavailable'; }
+
+    const email = cs.find(c => c.tags === 'email'), phone = cs.find(c => c.tags === 'phone');
+    const li = cs.find(c => c.tags === 'linkedin'), web = cs.find(c => c.tags === 'web');
+    const framed = window.self !== window.top;
+    $('acts').innerHTML =
+      `<a class="btn" href="${esc(safeUrl(cvUrl))}" target="_blank" rel="noopener">View my CV</a>` +
+      (framed ? '' : `<button class="btn alt" id="vcf" type="button">Save contact</button>`) +
+      (email ? `<button class="btn alt" id="ce" type="button">Copy email</button>` : '') +
+      (li ? `<a class="btn alt" href="${esc(safeUrl(li.link))}" target="_blank" rel="noopener">LinkedIn</a>` : '');
+
+    $('ce')?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(email.subtitle); say('Email copied: ' + email.subtitle); }
+      catch { say(email.subtitle); }
+    });
+    $('vcf')?.addEventListener('click', () => {
+      const v = ['BEGIN:VCARD', 'VERSION:3.0', `FN:${name}`, `N:${parts.slice(1).join(' ')};${parts[0]};;;`,
+        `TITLE:${profile.role || ''}`, phone ? `TEL;TYPE=CELL:${phone.subtitle.replace(/\s/g, '')}` : '',
+        email ? `EMAIL:${email.subtitle}` : '', li ? `URL:${li.link}` : '', web ? `URL:${web.link}` : '',
+        `URL:${cvUrl}`, 'END:VCARD'].filter(Boolean).join('\r\n');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([v], { type: 'text/vcard' }));
+      a.download = name.replace(/\s+/g, '_') + '.vcf'; document.body.appendChild(a); a.click(); a.remove();
+      say('Contact file saved');
+    });
+
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTimeout(() => card.classList.add('flip'), 1600);
+      setTimeout(() => card.classList.remove('flip'), 4200);
+    }
+  }
+
+  load().then(render).catch(e => { say('Could not load cv.csv: ' + e.message); });
+}
+</script>
+</body>
+</html>

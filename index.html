@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ian Muthengi CV</title>
+<meta name="description" content="Ian Muthengi — Senior Data Analyst, Data Engineering & Business Intelligence, Nairobi">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="watermark" id="wm" aria-hidden="true"></div>
+
+<nav class="nav">
+  <a class="brand" href="#top"><span class="mono">IM</span><span id="navname">Ian Muthengi</span></a>
+  <div class="links scroll" id="links">
+    <a href="#about">About</a><a href="#experience">Experience</a><a href="#projects">Projects</a>
+    <a href="#skills">Skills</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
+  </div>
+  <a class="btn gold small" id="navpdf" href="#contact">Download CV</a>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-in">
+    <div class="intro">
+      <div class="idrow">
+        <div class="ring"><img id="photo" alt="Ian Muthengi"></div>
+        <div><h1 id="name">Ian Muthengi</h1><p class="role" id="role"></p></div>
+      </div>
+      <p class="lede" id="lede"></p>
+      <div class="focus" id="focus"></div>
+      <div class="actions" id="actions"></div>
+    </div>
+    <figure class="pipe" aria-label="Animated data pipeline: sources flow through ODI and Fabric into the warehouse and on to dashboards">
+      <svg viewBox="0 0 560 400" id="pipe"></svg>
+    </figure>
+  </div>
+</header>
+
+<main>
+  <section class="hl-wrap"><div class="hl" id="hl"></div></section>
+
+  <section class="band" id="about">
+    <div class="wrap two">
+      <div><h2>About</h2><div class="about" id="about-text"></div></div>
+      <aside class="facts rv" id="facts"></aside>
+    </div>
+  </section>
+
+  <section class="band alt" id="experience">
+    <div class="wrap"><h2>Professional experience</h2><div class="timeline" id="exp"></div></div>
+  </section>
+
+  <section class="band" id="projects">
+    <div class="wrap"><h2>Projects</h2><div class="grid projects" id="proj"></div></div>
+  </section>
+
+  <section class="band alt" id="skills">
+    <div class="wrap"><h2>Technical skills</h2><div class="grid skills" id="skillgrid"></div></div>
+  </section>
+
+  <section class="band" id="credentials">
+    <div class="wrap">
+      <h2>Certifications &amp; awards</h2>
+      <div class="cred">
+        <div class="certs" id="certs"></div>
+        <div><div class="awards" id="awards"></div><h3 class="sub">Education</h3><div id="edu"></div>
+          <h3 class="sub">Languages &amp; interests</h3><div id="more"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt" id="referees">
+    <div class="wrap"><h2>Referees</h2><div class="grid refs" id="refs"></div></div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap contact-in">
+      <div>
+        <h2 class="light">Let's connect</h2>
+        <p class="cl">Open to data engineering, analytics engineering and BI roles.</p>
+        <div class="clist" id="clist"></div>
+        <div class="actions" id="cactions"></div>
+      </div>
+      <div class="qrbox"><div id="qr"></div><small>Scan to open this CV</small></div>
+    </div>
+  </section>
+  <p class="err" id="err" hidden></p>
+</main>
+<footer class="foot"><span id="foot"></span></footer>
+
+<script src="data.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
