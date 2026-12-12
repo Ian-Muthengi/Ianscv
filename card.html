@@ -144,7 +144,8 @@ body{margin:0;background:radial-gradient(ellipse at 30% 20%,#1d3366,var(--deep) 
       `<a class="btn" href="${esc(safeUrl(cvUrl))}" target="_blank" rel="noopener">View my CV</a>` +
       (framed ? '' : `<button class="btn alt" id="vcf" type="button">Save contact</button>`) +
       (email ? `<button class="btn alt" id="ce" type="button">Copy email</button>` : '') +
-      (li ? `<a class="btn alt" href="${esc(safeUrl(li.link))}" target="_blank" rel="noopener">LinkedIn</a>` : '');
+      (li ? `<a class="btn alt" href="${esc(safeUrl(li.link))}" target="_blank" rel="noopener">LinkedIn</a>` : '') +
+      (web ? `<a class="btn alt" href="${esc(safeUrl(web.link))}" target="_blank" rel="noopener">Portfolio</a>` : '');
 
     $('ce')?.addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(email.subtitle); say('Email copied: ' + email.subtitle); }

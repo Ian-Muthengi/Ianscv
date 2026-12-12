@@ -88,10 +88,11 @@
     $('focus').innerHTML = (by.focus || []).map((f, i) => `<span style="animation-delay:${(.6 + i * .08).toFixed(2)}s">${esc(f.title)}</span>`).join('');
 
     const cs = by.contact || [];
-    const email = cs.find(c => c.tags === 'email'), li = cs.find(c => c.tags === 'linkedin');
+    const email = cs.find(c => c.tags === 'email'), li = cs.find(c => c.tags === 'linkedin'), web = cs.find(c => c.tags === 'web');
     const pdf = safeUrl(profile.pdf);
     const btns = (email ? `<a class="btn gold" href="${esc(safeUrl(email.link))}">Email me</a>` : '') +
       (li ? `<a class="btn ghost" href="${esc(safeUrl(li.link))}" target="_blank" rel="noopener">LinkedIn</a>` : '') +
+      (web ? `<a class="btn ghost" href="${esc(safeUrl(web.link))}" target="_blank" rel="noopener">Portfolio</a>` : '') +
       (pdf ? `<a class="btn ghost" href="${esc(pdf)}" target="_blank" rel="noopener">${svgs.dl}Download CV</a>` : '');
     $('actions').innerHTML = btns;
     $('cactions').innerHTML = btns + `<a class="btn ghost" href="card.html">Business card</a><button class="btn ghost" id="copy" type="button">Copy link</button>`;
@@ -106,7 +107,7 @@
     const cur = (by.experience || [])[0];
     $('facts').innerHTML =
       (cur ? `<div class="fact">${svgs.brief}<div><small>Current role</small><span>${esc(cur.title)}, ${esc(cur.subtitle)}</span></div></div>` : '') +
-      cs.filter(c => ['pin', 'email', 'linkedin'].includes(c.tags)).map(c => item(c, 'fact')).join('') +
+      cs.filter(c => ['pin', 'email', 'linkedin','web'].includes(c.tags)).map(c => item(c, 'fact')).join('') +
       `<div class="fact">${svgs.globe}<div><small>Industries</small><span>${esc((by.industry || []).map(i => i.title).join(', '))}</span></div></div>`;
 
     $('hl').innerHTML = (by.highlight || []).map(h => `<div><b>${esc(h.title)}</b><span>${esc(h.subtitle)}</span></div>`).join('');
